@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "durableplay"
+version = "0.1.0"
+description = "Synchronized media playback across peers over Nostr — wormhole-style room codes, end-to-end encrypted, no servers to host."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Darcy Brás da Silva", email = "stardevelin@gmail.com" },
+]
+keywords = ["mpv", "vlc", "nostr", "watch-party", "sync", "playback", "movie-night"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "websockets>=12",
+    "coincurve>=20",
+    "cryptography>=42",
+]
+
+[project.optional-dependencies]
+# Use the libVLC backend instead of mpv (--force-load-vlc).
+# The macOS-only pyobjc deps are activated by environment marker.
+vlc = [
+    "python-vlc>=3.0.20",
+    "pyobjc-core>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+durableplay = "durableplay.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dardevelin/vlc-durableplay"
+Repository = "https://github.com/dardevelin/vlc-durableplay"
+Issues = "https://github.com/dardevelin/vlc-durableplay/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["durableplay"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "durableplay/",
+    "tests/",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
